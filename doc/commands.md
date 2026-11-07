@@ -313,6 +313,88 @@ Returns (for a default configuration with one section):
 
 Errors: see [`use_config`](#use_config) (only applicable when `name` is given, except `INVALID_CONFIG`, which also applies to `default`).
 
+## `save_config`
+
+Save the running configuration (sections with their range, color and on/off state, plus the description) as `config/<name>.yaml`, so it can be loaded later with [`use_config`](#use_config) or [`reset`](#reset). The `.yaml` extension is added by SC RPi and is not part of `name`.
+
+- An existing saved configuration is **never overwritten**: saving with a name that is already taken fails with `CONFIG_ALREADY_EXISTS` and the file is left unchanged.
+- `default` is reserved (compared case-insensitively, so `Default` and `DEFAULT` are rejected too) and the initial configuration `config/default.yaml` is never modified.
+- In the saved file, sections are ordered by `start` and get the ids `<name>_section_<n>` (`n` starting at 1). Section names are kept. The **running** sections keep their current ids; the saved ids take effect when the configuration is loaded with `use_config` or `reset`.
+- The saved file keeps the real MQTT password (it must be a valid configuration); the result shows it masked.
+- The strip is not re-rendered, no section changes and no Home Assistant message is published.
+
+Arguments:
+
+- `name` (required): name for the saved configuration (letters, digits, `-` and `_`, 1 to 64 characters).
+- `description` (optional): a text description of the configuration (default: empty string).
+
+### Example
+
+```json
+{
+  "command_name": "save_config",
+  "command_args": { "name": "party", "description": "Friday night lights" }
+}
+```
+
+Returns (shortened to one section; `config` has the same structure as the [`get_config`](#get_config) payload):
+
+```json
+{
+  "status": 202,
+  "command_name": "save_config",
+  "payload": {
+    "name": "party",
+    "config": {
+      "connection_timeout": 0.25,
+      "default_gateway": "192.168.0.1",
+      "default_network_interface": "en0",
+      "env": "dev",
+      "log_level": "DEBUG",
+      "mqtt": {
+        "broker": {
+          "host": "homeassistant.local",
+          "password": "********",
+          "port": 1883,
+          "username": "test"
+        }
+      },
+      "status_led": 17,
+      "strip": {
+        "brightness": 255,
+        "channel": 0,
+        "default_section_brightness": 100,
+        "dma": 10,
+        "freq_hz": 800000,
+        "invert": false,
+        "pin": 18,
+        "strip_length": 300,
+        "sections": [
+          {
+            "color": { "r": 0, "g": 255, "b": 0 },
+            "end": 9,
+            "id": "party_section_1",
+            "is_on": true,
+            "name": "Desk",
+            "start": 0
+          }
+        ]
+      },
+      "description": "Friday night lights"
+    }
+  }
+}
+```
+
+Errors (nothing is changed and no file is written):
+
+| `status` | `code`                  | When                                                       |
+|----------|-------------------------|------------------------------------------------------------|
+| 400      | `MISSING_CONFIG_NAME`   | `name` is missing                                          |
+| 400      | `INVALID_CONFIG_NAME`   | `name` has characters other than letters, digits, `-`, `_` |
+| 400      | `RESERVED_CONFIG_NAME`  | `name` is `default` (in any letter case)                   |
+| 409      | `CONFIG_ALREADY_EXISTS` | a saved configuration with that name already exists        |
+
 ## `status`
 
 Return information of the current status of SC RPI.
@@ -493,7 +575,7 @@ Returns:
   "payload": {
     "sections": [
       {
-        "id": "night_1",
+        "id": "night_section_1",
         "start": 0,
         "end": 9,
         "color": { "r": 0, "g": 255, "b": 0 },
