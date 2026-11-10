@@ -1,25 +1,10 @@
 """Tests for src/controllers/hardware_controller.py."""
 
-import logging
-from unittest import TestCase
-
-from sc_rpi.controllers import HardwareController
-from sc_rpi.utils.config.main import load_configurations
+from test.hardware_controller_test import HardwareControllerTest
 
 
-class TestEditingSections(TestCase):
+class TestEditingSections(HardwareControllerTest):
     """Tests for src/controllers/hardware_controller.py."""
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        """Set required configurations before running any test."""
-        config = load_configurations()
-        logging.basicConfig(level=None)
-        cls.controller = HardwareController(config=config)
-
-    def setUp(self) -> None:
-        """Set required configurations before running each test case."""
-        self.controller.remove_all_sections()
 
     def test_length(self) -> None:
         """Test case test_length."""

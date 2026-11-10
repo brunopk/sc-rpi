@@ -9,14 +9,19 @@ from unittest import TestCase
 if TYPE_CHECKING:
     from sc_rpi.commands.base import CommandResult
 
+from sc_rpi.commands.base import Command
 from sc_rpi.commands.results import Result
 from sc_rpi.controllers.hardware_controller import HardwareController
+from sc_rpi.models import Color
 from sc_rpi.models.homeassistant import HAState
 from sc_rpi.utils.config import load_configurations
 from sc_rpi.utils.topics import (
+    SC_RPI_RESULT_TOPIC,
     matches_ha_state_topic,
     matches_sc_rpi_result_topic,
 )
+
+TAMPERED_COLOR = Color(9, 8, 7)
 
 
 class CommandTest(TestCase):
@@ -25,12 +30,36 @@ class CommandTest(TestCase):
     Contains common initializations.
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
-        """Set required configurations before running any test."""
+    def setUp(self) -> None:
+        """Load the test config and build a fresh controller for each test."""
         logging.basicConfig(level=None)
-        cls.config = load_configurations("config_test.yaml")
-        cls.hw_controller = HardwareController(cls.config)
+        self.config = load_configurations("config_test.yaml")
+        self.hw_controller = HardwareController(self.config)
+
+    def assert_other_sections_unchanged(
+        self,
+        result_sections: dict,
+        changed_ids: set[str],
+    ) -> None:
+        """Check that the command result matches the controller for the other sections.
+
+        Every section of `result_sections` that is not in `changed_ids` must have the
+        same color and on/off state as in `hw_controller`. A result built from the
+        initial configuration shows the values set by `tamper_initial_config` instead,
+        so the check fails.
+
+        Args:
+            result_sections: Sections of the command result, by id (objects with
+                `color` and `is_on`).
+            changed_ids: Ids of the sections the test changed, which are not checked.
+
+        """
+        for expected in self.hw_controller.list_sections():
+            if expected.id in changed_ids:
+                continue
+            shown = result_sections[expected.id]
+            self.assertEqual(Color(*expected.color_list[0]), shown.color, expected.id)
+            self.assertEqual(expected.is_on, shown.is_on, expected.id)
 
     def assert_valid_command_result(
         self, result: CommandResult, expected_command_name: str | None = None
@@ -76,3 +105,42 @@ class CommandTest(TestCase):
                     )
             else:
                 self.fail(f"Unrecognized topic: {topic}")
+
+    def get_result_sections(self, result: CommandResult) -> dict:
+        """Return the sections of the SC RPi result of a command, by id."""
+        return {s.id: s for s in result[SC_RPI_RESULT_TOPIC].payload.sections}
+
+    def run_command(self, command_name: str, args: dict | None = None) -> CommandResult:
+        """Build, validate and run a command.
+
+        Args:
+            command_name: Name of the command.
+            args: Arguments of the command, if any.
+
+        Returns:
+            CommandResult: What `run()` returned.
+
+        """
+        data: dict = {"command_name": command_name}
+        if args is not None:
+            data["command_args"] = args
+        command = Command.from_dict_wrapper(data, self.config, self.hw_controller)
+        command.validate()
+        return command.run()
+
+    def tamper_initial_config(self) -> None:
+        """Make the initial configuration differ from the values the sections have.
+
+        Replaces the color and on/off state of every section in the initial
+        configuration (`hw_controller._config`) with `TAMPERED_COLOR` and
+        `is_on=True`. A command whose result is built from the initial configuration
+        shows the tampered values. Check the result with
+        `assert_other_sections_unchanged`.
+        """
+        for section in self.hw_controller._config.strip.sections:  # noqa: SLF001
+            section.color = TAMPERED_COLOR
+            section.is_on = True
+        # The tampered values must differ from the real ones, or the test proves nothing
+        for section in self.hw_controller.list_sections():
+            self.assertNotEqual(TAMPERED_COLOR, Color(*section.color_list[0]))
+            self.assertFalse(section.is_on)
