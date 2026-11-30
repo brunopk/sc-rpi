@@ -6,6 +6,7 @@ from sc_rpi.controllers import HardwareController
 from sc_rpi.controllers.hardware_controller import _concatenate_sections
 from sc_rpi.models.section_internal_representation import SectionInternalRepresentation
 from sc_rpi.utils.config.main import load_configurations
+from test.paths import TEST_CONFIG_PATH
 
 _OFF = (0, 0, 0)
 _RED = (255, 0, 0)
@@ -78,7 +79,7 @@ class TestConcatenatingSections(TestCase):
 
     def test_controller_state_is_not_changed(self) -> None:
         """Concatenating given sections does not touch the live sections."""
-        controller = HardwareController(load_configurations("config_test.yaml"))
+        controller = HardwareController(load_configurations(TEST_CONFIG_PATH))
         before = controller.list_sections()
         other = [SectionInternalRepresentation("x", (0, 4), [_RED] * 5, is_on=True)]
 

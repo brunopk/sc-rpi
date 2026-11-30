@@ -10,6 +10,7 @@ from sc_rpi.utils.config.masking import (
     SECRET_PLACEHOLDER,
     mask_secrets,
 )
+from test.paths import TEST_CONFIG_PATH
 
 
 class TestMaskSecrets(TestCase):
@@ -17,7 +18,7 @@ class TestMaskSecrets(TestCase):
 
     def test_password_is_masked_and_rest_unchanged(self) -> None:
         """Only the MQTT password changes."""
-        config = load_configurations("config_test.yaml")
+        config = load_configurations(TEST_CONFIG_PATH)
 
         masked = mask_secrets(config)
 
@@ -31,7 +32,7 @@ class TestMaskSecrets(TestCase):
 
     def test_every_secret_path_is_masked(self) -> None:
         """No value stored at a secret path appears in the masked config."""
-        config = load_configurations("config_test.yaml")
+        config = load_configurations(TEST_CONFIG_PATH)
         for index, path in enumerate(SECRET_PATHS):
             secret = f"distinctive-secret-{index}"
             target = config
@@ -49,7 +50,7 @@ class TestMaskSecrets(TestCase):
 
     def test_original_is_not_modified(self) -> None:
         """The given config keeps its real password."""
-        config = load_configurations("config_test.yaml")
+        config = load_configurations(TEST_CONFIG_PATH)
         original_password = config.mqtt.broker.password
         mask_secrets(config)
         self.assertEqual(original_password, config.mqtt.broker.password)

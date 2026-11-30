@@ -5,6 +5,7 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
 from sc_rpi.utils.config import load_configurations
+from test.paths import TEST_CONFIG_PATH
 
 
 class TestMain(TestCase):
@@ -14,7 +15,7 @@ class TestMain(TestCase):
         """Set the LWT before `connect` and publish `offline` before `disconnect`."""
         client = MagicMock()
         client.loop_forever.return_value = None
-        config = load_configurations("config_test.yaml")
+        config = load_configurations(TEST_CONFIG_PATH)
         with (
             patch("paho.mqtt.client.Client", return_value=client),
             patch("sc_rpi.utils.config.load_configurations", return_value=config),

@@ -20,6 +20,7 @@ from sc_rpi.utils.topics import (
     matches_ha_state_topic,
     matches_sc_rpi_result_topic,
 )
+from test.paths import TEST_CONFIG_PATH
 
 TAMPERED_COLOR = Color(9, 8, 7)
 
@@ -33,7 +34,7 @@ class CommandTest(TestCase):
     def setUp(self) -> None:
         """Load the test config and build a fresh controller for each test."""
         logging.basicConfig(level=None)
-        self.config = load_configurations("config_test.yaml")
+        self.config = load_configurations(TEST_CONFIG_PATH)
         self.hw_controller = HardwareController(self.config)
 
     def assert_other_sections_unchanged(
@@ -128,19 +129,28 @@ class CommandTest(TestCase):
         command.validate()
         return command.run()
 
-    def tamper_initial_config(self) -> None:
+    def tamper_initial_config(
+        self,
+        color: Color = TAMPERED_COLOR,
+        *,
+        is_on: bool = True,
+    ) -> None:
         """Make the initial configuration differ from the values the sections have.
 
         Replaces the color and on/off state of every section in the initial
-        configuration (`hw_controller._config`) with `TAMPERED_COLOR` and
-        `is_on=True`. A command whose result is built from the initial configuration
-        shows the tampered values. Check the result with
-        `assert_other_sections_unchanged`.
+        configuration (`hw_controller._config`) with the given values. A command whose
+        result is built from the initial configuration shows the tampered values. Check
+        the result with `assert_other_sections_unchanged`.
+
+        Args:
+            color: Color for every section. Defaults to `TAMPERED_COLOR`.
+            is_on: On/off state for every section.
+
         """
         for section in self.hw_controller._config.strip.sections:  # noqa: SLF001
-            section.color = TAMPERED_COLOR
-            section.is_on = True
+            section.color = color
+            section.is_on = is_on
         # The tampered values must differ from the real ones, or the test proves nothing
         for section in self.hw_controller.list_sections():
-            self.assertNotEqual(TAMPERED_COLOR, Color(*section.color_list[0]))
-            self.assertFalse(section.is_on)
+            self.assertNotEqual(color, Color(*section.color_list[0]))
+            self.assertNotEqual(is_on, section.is_on)

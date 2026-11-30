@@ -13,6 +13,7 @@ from sc_rpi.utils.topics import (
     build_ha_state_topic,
 )
 from sc_rpi.worker import Worker
+from test.paths import TEST_CONFIG_PATH
 
 
 class TestWorkerStartup(TestCase):
@@ -20,7 +21,7 @@ class TestWorkerStartup(TestCase):
 
     def test_startup_publishes_discovery_online_and_state(self) -> None:
         """Each initial section gets discovery, `online` and state, in that order."""
-        config = load_configurations("config_test.yaml")
+        config = load_configurations(TEST_CONFIG_PATH)
         client = MagicMock()
         worker = Worker(config, client)
         sections = worker._hw_controller.list_sections()  # noqa: SLF001

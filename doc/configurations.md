@@ -11,7 +11,7 @@ SC RPi reads YAML files from the `config/` directory, resolved from the working 
   ```
 
 - `config/<name>.yaml`: saved configurations, also git-ignored.
-- [`config_test.yaml`](../config_test.yaml) (repository root): used by unit tests.
+- [`test/fixtures/config_test.yaml`](../test/fixtures/config_test.yaml): used by unit tests.
 
 ## Files are only replaced on request
 
