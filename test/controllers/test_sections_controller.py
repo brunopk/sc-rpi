@@ -12,11 +12,12 @@ from sc_rpi.enums.error_code import ErrorCode
 from sc_rpi.errors.api_error import ApiError
 from sc_rpi.models import Color
 from sc_rpi.utils.config import load_configurations
+from test.paths import TEST_CONFIG_PATH
 
 
 def config_with_sections(sections: list[Section]) -> Config:
     """Build a config (from the test config) with the given sections."""
-    config = load_configurations("config_test.yaml")
+    config = load_configurations(TEST_CONFIG_PATH)
     return replace(config, strip=replace(config.strip, sections=sections))
 
 

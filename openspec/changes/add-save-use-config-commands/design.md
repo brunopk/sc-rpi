@@ -61,11 +61,11 @@ New module with `validate_name`, `path_for(name)`, `load(name)` and `save(name, 
 1. Write the YAML to a temporary file in `config/` (mode `0600`, since it holds MQTT
    credentials).
 2. Give it its final name:
-   - `overwrite=False`: `os.link(tmp, target)`.
-   - `overwrite=True`: `os.replace(tmp, target)`.
-3. Delete the temporary name (not needed after `os.replace`, which consumes it).
-
-TODO: 3. Deltet .. is confusing
+   - `overwrite=False`: `os.link(tmp, target)`, then `os.unlink(tmp)`. Hard links create
+     two names for the same inode; `os.unlink(tmp)` removes the temp name, leaving only
+     `target`.
+   - `overwrite=True`: `os.replace(tmp, target)` (atomically moves `tmp` to `target`,
+     replacing the old target file; `tmp` ceases to exist after this).
 
 `os.link` creates a second name for the same file contents and, unlike `os.rename`, fails
 with `FileExistsError` when the target exists instead of replacing it. `os.replace`
@@ -350,16 +350,18 @@ TODO: this phrase above is confusing
   It also has helpers to write saved configs (`_save_config`) and to read the files in
   `config/` (`_files`). It is for every test that reads or writes saved configs
   (`use_config`, `reset`, `save_config`, `get_config`).
-
-CONTINUE HERE
-
-- `tamper_initial_config` and `assert_other_sections_unchanged` (in `CommandTest`): the
-  support for the `test_result_ignores_initial_config` tests, which check the risk of
-  results built from the initial configuration (see Risks). `tamper_initial_config`
-  replaces the values of every section in the initial configuration, so a result built
-  from it shows values that differ from the live ones.
-  `assert_other_sections_unchanged` checks that every section the test did not change
-  shows the same values as `hw_controller`.
+- Test helpers (in `CommandTest`) for `test_result_ignores_initial_config` tests, which
+  check the risk of results built from the initial configuration (see Risks):
+  - `tamper_initial_config(color=TAMPERED_COLOR, is_on=True)`: replaces the color and
+    on/off state of every section in `hw_controller._config` with the given values.
+    Optional parameters let tests vary the tampered values if needed. A command whose
+    result is built from the initial config would show tampered values, proving the
+    result came from the live state.
+  - `assert_other_sections_unchanged`: checks that every section the test did not change
+    shows the same id, start, end, color and `is_on` as `hw_controller.list_sections()`
+    (the live state at check time, after the command ran). If a result shows tampered
+    values for an unchanged section, the result was built from the initial config
+    instead of the live state, and the test fails.
 
 ## Risks / Trade-offs
 

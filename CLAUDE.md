@@ -24,7 +24,7 @@ python -m sc_rpi.main
 ruff check .
 ruff check file.py --fix
 
-# Tests (must be run from repo root; uses config_test.yaml)
+# Tests (must be run from repo root; uses test/fixtures/config_test.yaml)
 python -m unittest discover
 python -m unittest test.commands.test_turn_section_on_cmd   # single module
 python -m unittest test.commands.test_turn_section_on_cmd.TestTurnSectionOnCmd.test_x  # single test
@@ -90,7 +90,7 @@ the full list):
 ### Config and models
 
 `Config` and friends (`src/sc_rpi/config/`) are mashumaro dataclasses loaded from YAML
-(`config/default.yaml` for normal use, `config_test.yaml` for tests) via
+(`config/default.yaml` for normal use, `test/fixtures/config_test.yaml` for tests) via
 `utils/config/main.load_configurations`. `config/` is git-ignored (it holds MQTT
 credentials) except `config/default.example.yaml`: on a fresh clone run
 `cp config/default.example.yaml config/default.yaml`. Home Assistant wire-format types
@@ -126,9 +126,11 @@ should prefer `structlog.get_logger(__name__)`, but most existing modules still 
 - `test/` mirrors `src/sc_rpi/` (`commands/`, `config/`, `controllers/`, `utils/`), with
   `test_*.py` files (`test_<name>_cmd.py` for commands). Tests that do not belong to a
   single source package (they cross several, or cover a top-level module such as
-  `worker.py`) go in `test/other/`. Shared test bases live at the root of `test/` and
-  are not collected as tests:
-  - `command_test.py` (`CommandTest`): loads `config_test.yaml` and builds a fresh
+  `worker.py`) go in `test/other/`. 
+
+Shared test bases live at the root of `test/` and are not collected as tests:
+
+  - `command_test.py` (`CommandTest`): loads `test/fixtures/config_test.yaml` and builds a fresh
     `HardwareController` for every test (so a test can change it freely); use it for
     commands that do not touch `config/`.
   - `config_dir_test.py` (`ConfigDirTest`): extends `CommandTest` and runs each test in a
@@ -161,6 +163,12 @@ should prefer `structlog.get_logger(__name__)`, but most existing modules still 
   or a named `reset` (`default` at startup, in memory only), which `reset` without a
   name reloads and `save_config` without a name saves to. Do not call the initial
   configuration "boot config".
+- In any markdown file (docs, specs, OpenSpec `tasks.md`, `design.md`), do not refer to
+  another part of the project in plain text ("decision 4", "see Risks"):
+  link to the exact part with a relative path and heading anchor, for example
+  `[decision 4](design.md#4-apply-a-config-in-two-steps-prepare_config-then-apply_prepared)`.
+  Build the anchor from the heading: lowercase, spaces to hyphens, punctuation removed
+  (backticks, colons, commas, slashes; underscores stay).
 
 ## Documentation map
 

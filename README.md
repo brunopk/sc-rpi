@@ -75,7 +75,7 @@ cp config/default.example.yaml config/default.yaml
 ```
 
 - `config/default.yaml`: For production and [development](#development)
-- [`config_test.yaml`](config_test.yaml): For [unit testing](#testing)
+- [`test/fixtures/config_test.yaml`](test/fixtures/config_test.yaml): For [unit testing](#testing)
 
 ## Development
 

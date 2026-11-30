@@ -12,6 +12,7 @@ from unittest.mock import patch
 from sc_rpi.enums.error_code import ErrorCode
 from sc_rpi.errors.api_error import ApiError
 from sc_rpi.utils.config import load_configurations, store
+from test.paths import TEST_CONFIG_PATH
 
 
 class TestConfigStore(TestCase):
@@ -19,7 +20,7 @@ class TestConfigStore(TestCase):
 
     def setUp(self) -> None:
         """Load the test config, then move to an empty temporary directory."""
-        self.config = load_configurations("config_test.yaml")
+        self.config = load_configurations(TEST_CONFIG_PATH)
         self._old_cwd = Path.cwd()
         self._tmp = tempfile.TemporaryDirectory()
         os.chdir(self._tmp.name)
@@ -107,7 +108,7 @@ class TestConfigStore(TestCase):
                 )
         self.assertEqual([], self.listing())
 
-        source = self._old_cwd / "config_test.yaml"
+        source = TEST_CONFIG_PATH
         Path("config/default.yaml").write_text(source.read_text())
         self.assertEqual(self.config, store.load("default"))
 
@@ -156,7 +157,7 @@ class TestConfigStore(TestCase):
 
     def test_save_overwrite_reserved_name(self) -> None:
         """`default` is rejected even with `overwrite`, and the file is unchanged."""
-        source = self._old_cwd / "config_test.yaml"
+        source = TEST_CONFIG_PATH
         Path("config/default.yaml").write_text(source.read_text())
         before = Path("config/default.yaml").read_bytes()
         for name in ["default", "Default"]:

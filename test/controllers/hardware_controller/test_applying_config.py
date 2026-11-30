@@ -13,6 +13,7 @@ from sc_rpi.enums.error_code import ErrorCode
 from sc_rpi.errors.api_error import ApiError
 from sc_rpi.models import Color
 from sc_rpi.utils.config.main import load_configurations
+from test.paths import TEST_CONFIG_PATH
 
 if TYPE_CHECKING:
     from sc_rpi.config import Config
@@ -34,7 +35,7 @@ class TestApplyingConfig(TestCase):
 
     def setUp(self) -> None:
         """Create a controller from the test config."""
-        self.config = load_configurations("config_test.yaml")
+        self.config = load_configurations(TEST_CONFIG_PATH)
         self.controller = HardwareController(self.config)
 
     def _loaded(self, sections: list[Section], description: str = "new") -> Config:

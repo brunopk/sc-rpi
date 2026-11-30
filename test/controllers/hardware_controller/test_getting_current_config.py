@@ -9,6 +9,7 @@ from sc_rpi.config.strip import Section
 from sc_rpi.controllers import HardwareController
 from sc_rpi.models import Color
 from sc_rpi.utils.config.main import load_configurations
+from test.paths import TEST_CONFIG_PATH
 
 _FIRST_ID = "ws2812b_strip_section_1"
 
@@ -18,14 +19,14 @@ class TestGettingCurrentConfig(TestCase):
 
     def setUp(self) -> None:
         """Create a controller from the test config."""
-        self.config = load_configurations("config_test.yaml")
+        self.config = load_configurations(TEST_CONFIG_PATH)
         self.controller = HardwareController(self.config)
 
     def _first_section(self) -> Section:
         current = self.controller.get_current_config()
         return next(s for s in current.strip.sections if s.id == _FIRST_ID)
 
-    def test_matches_boot_config_at_start(self) -> None:
+    def test_matches_initial_config_at_start(self) -> None:
         """Before any change the current config equals the initial config."""
         self.assertEqual(self.config, self.controller.get_current_config())
 
@@ -72,11 +73,9 @@ class TestGettingCurrentConfig(TestCase):
         self.assertEqual([new_section], current.strip.sections)
         self.assertEqual("Friday lights", current.description)
 
-    def test_boot_config_is_not_modified(self) -> None:
+    def test_initial_config_is_not_modified(self) -> None:
         """Reading the current config never changes the initial `Config`."""
-        before = load_configurations("config_test.yaml")
+        before = load_configurations(TEST_CONFIG_PATH)
         self.controller.edit_section(_FIRST_ID, color=(1, 2, 3))
-
         self.controller.get_current_config()
-
         self.assertEqual(before, self.config)
