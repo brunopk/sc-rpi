@@ -52,11 +52,9 @@ At startup, and each time a config is applied (`use_config`, or `reset`), SC RPi
 
 At startup there are no previous entities, so there are no `offline` messages.
 
-## Required apps
+## Mosquitto broker
 
-### Mosquitto broker
-
-#### Installation
+### Installation
 
 To install Mosquitto broker add-on:
 
@@ -64,7 +62,7 @@ To install Mosquitto broker add-on:
 2. Set your Home Assistance URL
 3. Click "Open link"
 
-#### Configuration
+### Configuration
 
 Go to the add-on configuration page and set the "Logins" field like this :
 
@@ -73,17 +71,15 @@ Go to the add-on configuration page and set the "Logins" field like this :
   password: appdaemon
 ```
 
-### Grafana
+## Grafana
 
 Refer to [Grafana app for Home Assistant](https://github.com/hassio-addons/addon-grafana).
 
-## Optional apps
-
-### Glances
+## Glances
 
 It's optional but recommended to install the [Glances add-on for Home Assistant](https://github.com/hassio-addons/addon-glances) to visualize [Glances](https://nicolargo.github.io/glances/) metrics.
 
-### MQTT Explorer
+## MQTT Explorer
 
 For development and troubleshooting, it is also strongly recommended to install [MQTT Explorer](https://mqtt-explorer.com/). It can be installed on macOS using Homebrew, or as a Home Assistant add-on (see the [Gollum add-on repository for Home Assistant](https://github.com/GollumDom/addon-repository) and [this](https://community.home-assistant.io/t/addon-mqtt-explorer-new-version/603739/5) post on the Home Assistant forum).
 
