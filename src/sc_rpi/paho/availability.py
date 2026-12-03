@@ -40,6 +40,7 @@ def publish_availability(
 
     """
     payload = AVAILABLE if available else UNAVAILABLE
+    logger.debug("Publishing message to %s topic", SC_RPI_AVAILABILITY_TOPIC)
     info = client.publish(SC_RPI_AVAILABILITY_TOPIC, payload, retain=True)
     if wait:
         try:
@@ -57,4 +58,5 @@ def set_last_will(client: Client) -> None:
         client (Client): MQTT client.
 
     """
+    logger.debug("Setting last will message for %s", SC_RPI_AVAILABILITY_TOPIC)
     client.will_set(SC_RPI_AVAILABILITY_TOPIC, UNAVAILABLE, retain=True)
