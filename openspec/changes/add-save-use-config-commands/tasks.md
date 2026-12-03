@@ -107,7 +107,7 @@
 
 - [x] 7.1 Add `SC_RPI_AVAILABILITY_TOPIC` (`scrpi/availability`) and `build_ha_availability_topic` to `utils/topics.py`, and the optional `availability` (list of `{topic}`) and `availability_mode` fields to `HAMQTTDiscoveryMessage`.
   Verify with unit tests for:
-  - The topics `scrpi/availability` and `scrpi/homeassistant/<object_id>/availability`
+  - The topics `scrpi/availability` and `scrpi/homeassistant/<section id>/availability`
   - The discovery JSON containing `availability_mode` `all` and both topics, global first
 - [x] 7.2 Create `utils/homeassistant.py` with `build_ha_refresh_messages(previous_sections, new_sections, brightness)` returning the messages in the order `offline`, discovery (with the cross availability), `online`, state.
   Verify with unit tests for:

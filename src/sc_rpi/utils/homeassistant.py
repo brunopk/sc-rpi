@@ -83,8 +83,9 @@ def build_ha_refresh_messages(
             messages[build_ha_availability_topic(section.id)] = UNAVAILABLE
 
     for section in new_sections:
-        # HA requires unique_id to be unique to allow managing the entity in the UI
-        # TODO: add retain=True (this is just for testing)
+        # unique_id: HA requires it to be unique to allow managing the entity in the UI
+        # default_entity_id: entity id shown in the HA UI (suggested only on creation;
+        # needs the `light.` prefix)
         messages[build_ha_discovery_topic(section.id)] = HAMQTTDiscoveryMessage(
             section.name,
             availability=[
@@ -94,7 +95,7 @@ def build_ha_refresh_messages(
             availability_mode="all",
             brightness=True,
             command_topic=build_ha_command_topic(section.id),
-            object_id=section.id,
+            default_entity_id=f"light.{section.id}",
             schema=Schema.JSON,
             state_topic=build_ha_state_topic(section.id),
             supported_color_modes=[ColorMode.RGB],
