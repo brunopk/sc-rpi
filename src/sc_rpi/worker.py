@@ -129,8 +129,6 @@ class Worker(Thread):
 
     def run(self) -> None:
         """Code to be executed in the new thread."""
-        # Initial sections go through the same sequence as an applied config (without
-        # `offline` messages, as there are no previous sections)
         self._publish_messages(
             build_ha_refresh_messages(
                 [],
@@ -231,5 +229,11 @@ class Worker(Thread):
         """
         for topic_name, payload in messages.items():
             topic_payload = payload if isinstance(payload, str) else payload.to_json()
-            logger.debug("Publishing result to %s topic", topic_name)
-            self._client.publish(topic_name, topic_payload)
+            logger.debug("Publishing message to %s topic", topic_name)
+            # Everything is retained (discovery, availability, state) except the SC RPi
+            # (Home Assistant may subscribe after the message was published)
+            self._client.publish(
+                topic_name,
+                topic_payload,
+                retain=topic_name != SC_RPI_RESULT_TOPIC,
+            )

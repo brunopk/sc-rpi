@@ -30,6 +30,8 @@ class HAMQTTDiscoveryMessage(DataClassJSONMixin):
       keys of a JSON object in state topic messages.
     - `rgb` attribute cannot be set when `supported_color_modes` contains \
       `ColorMode.RGB` (see Home Assistant error logs).
+    - `default_entity_id` replaces `object_id` (deprecated in newer Home Assistant \
+      versions). It needs the platform prefix (`light.<id>`).
     - `rgb_state_topic` is optional (RGB color is sent in state_topic)
 
     More information:
@@ -51,7 +53,7 @@ class HAMQTTDiscoveryMessage(DataClassJSONMixin):
 
     command_topic: str
 
-    object_id: str
+    default_entity_id: str
 
     state_topic: str
 

@@ -248,11 +248,13 @@ exists and is available before its state arrives:
 - Alternative: delete old entities with an empty retained discovery payload. Rejected by
   the proposal (history and UI customization would be lost).
 - Each entity has its own availability topic,
-  `scrpi/homeassistant/<object_id>/availability`. The payloads are the plain strings
+  `scrpi/homeassistant/<section id>/availability`. The payloads are the plain strings
   `online` and `offline`, which are Home Assistant's defaults.
-- Per-entity availability messages are not retained, like the other messages today
-  (discovery retain is an existing TODO). Making them retained would need a retain flag in
-  the command result and the `Worker`, so it is out of scope.
+- Per-entity availability messages are retained, like the discovery and state messages, so
+  Home Assistant gets them even if it subscribes after they were published (it only
+  subscribes to the entity topic after processing the discovery message). `Worker` retains
+  every message except the one on the SC RPi result topic, so `CommandResult` needs no
+  retain flag.
 - The discovery message declares cross availability: `availability_mode: "all"` and
   `availability`, a list of `{"topic": ...}` with the global topic `scrpi/availability` first and
   the entity topic second. `availability_topic` is not used (Home Assistant does not
@@ -274,8 +276,6 @@ It is retained, so Home Assistant learns the current state even if it starts aft
 - **Shutdown** (`finally` in `main.py`): `offline`, retained, sent and awaited before
   `disconnect()`. A clean disconnect makes the broker discard the LWT, so without this
   message `online` would stay. Retained for the same reason as the LWT.
-- The LWT, birth and shutdown messages use the Paho client directly, not `CommandResult`: they are not
-  tied to a command, so no retain flag is added to `CommandResult` or `Worker`.
 - The payloads reuse `AVAILABLE`/`UNAVAILABLE` from `utils/homeassistant.py`.
 - Alternative: use only per-entity LWTs. Rejected: MQTT allows one LWT per connection, and
   the entities change at runtime.
@@ -368,8 +368,8 @@ TODO: this phrase above is confusing
 - [Secrets in `config/`] → git-ignore the directory, create saved files with `0600`.
 - [Saved config's strip length differs from hardware] → sections are validated against
   the running strip; mismatches fail as `INVALID_CONFIG` with state unchanged.
-- [HA offline/online messages are not retained or reliable over reconnects] → acceptable
-  for now; the next apply or boot re-publishes.
+- [HA misses an availability message while disconnected or not yet subscribed] → messages
+  are retained, so HA gets the last value when it subscribes.
 - [Results built from the initial config instead of the live state] → results must come
   from `hw_controller` (`list_sections()` or `get_current_config()`), never from
   `config.strip.sections`; `test_result_ignores_initial_config` tests check this for every command whose result

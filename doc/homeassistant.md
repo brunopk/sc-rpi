@@ -4,9 +4,44 @@
 
 SC RPi integrates with Home Assistant by creating [`light`](https://www.home-assistant.io/integrations/light.mqtt/) entities through the [MQTT discovery mechanism](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery). This mechanism is part of the official [MQTT integration](https://www.home-assistant.io/integrations/mqtt/). To install the MQTT integration follow [this](https://my.home-assistant.io/redirect/config_flow_start?domain=mqtt) link.
 
-
-
 > In Home Assistant jargon, there are different *platforms* for devices, such as `light`, `sensor`, and many others. SC RPi generates and provides `light` entities.
+
+### Discovery message
+
+For each section of the strip, SC RPi publishes a discovery message. This example is for the section `ws2812b_strip_section_1`.
+
+Topic:
+
+```text
+homeassistant/light/ws2812b_strip_section_1/config
+```
+
+Payload:
+
+```json
+{
+  "name": "WS2812B Strip Section 1",
+  "brightness": true,
+  "command_topic": "scrpi/homeassistant/ws2812b_strip_section_1/command",
+  "state_topic": "scrpi/homeassistant/ws2812b_strip_section_1/state",
+  "unique_id": "ws2812b_strip_section_1",
+  "default_entity_id": "light.ws2812b_strip_section_1",
+  "availability": [
+    {"topic": "scrpi/availability"},
+    {"topic": "scrpi/homeassistant/ws2812b_strip_section_1/availability"}
+  ],
+  "availability_mode": "all",
+  "schema": "json",
+  "supported_color_modes": ["rgb"]
+}
+```
+
+- `unique_id`: used internally, it identifies the entity in Home Assistant. It must be unique and stable: if it changes, Home Assistant creates a new entity.
+- `default_entity_id`: entity id shown in the HA UI (suggested only on creation; needs `light.`), it does not have to match `unique_id`. Newer Home Assistant versions replace `object_id` with `default_entity_id`. 
+- With `"schema": "json"`, Home Assistant reads the state, color and brightness as keys of one JSON object on `state_topic`.
+- The `availability` list and `availability_mode` are explained in [Entities and availability](#entities-and-availability).
+
+The message is built from [`HAMQTTDiscoveryMessage`](../src/sc_rpi/models/homeassistant/ha_mqtt_discovery_message.py) by `build_ha_refresh_messages` in [`utils/homeassistant.py`](../src/sc_rpi/utils/homeassistant.py).
 
 ### Entities and availability
 
@@ -21,7 +56,7 @@ scrpi/homeassistant/<section id>/availability
 
 The payloads are the plain strings `online` and `offline` (Home Assistant's defaults).
 
-The discovery message of each entity declares both topics with `availability_mode: "all"`, so the entity is available only when **both** are `online`:
+The [discovery message](#discovery-message) of each entity declares both topics with `availability_mode: "all"`, so the entity is available only when **both** are `online`:
 
 ```json
 "availability_mode": "all",
@@ -41,7 +76,7 @@ It is always **retained**, so Home Assistant knows the current value even if it 
 
 #### Entity topic (`scrpi/homeassistant/<section id>/availability`)
 
-It is **not retained**. It marks one entity as available or unavailable, as described below.
+It is **retained** (like the discovery and state messages), so Home Assistant gets the value even if it subscribes after the message was published. It marks one entity as available or unavailable, as described below.
 
 At startup, and each time a config is applied (`use_config`, or `reset`), SC RPi publishes, in this order:
 
@@ -51,6 +86,8 @@ At startup, and each time a config is applied (`use_config`, or `reset`), SC RPi
 4. The state of each section (ON/OFF, color and brightness).
 
 At startup there are no previous entities, so there are no `offline` messages.
+
+> To delete an entity for good, publish an empty retained payload to its `homeassistant/light/<section id>/config` topic.
 
 ## Mosquitto broker
 
