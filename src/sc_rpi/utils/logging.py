@@ -75,6 +75,8 @@ def configure_logging(config: Config) -> None:
 
     structlog.configure(
         processors=[
+            # Applies %-style arguments: logger.info("Hello %s", name)
+            structlog.stdlib.PositionalArgumentsFormatter(),
             *shared_processors,
             structlog.stdlib.ProcessorFormatter.wrap_for_formatter,
         ],
