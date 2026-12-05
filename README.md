@@ -103,47 +103,13 @@ Optionally:
 
 <br>
 
-> For a comprehensive development guide including architecture, commands, testing, and linting, see [`CLAUDE.md`](CLAUDE.md).
+### OpenSpec
 
-<br>
+This project uses [OpenSpec](https://github.com/Fission-AI/OpenSpec/) for development, for more information refer to the [OpenSpec](/doc/development.md#openspec) section in [`/doc/development.md`](/doc/development.md).
 
-## OpenSpec
+For a comprehensive development guide including architecture, commands, testing, and linting, see [`CLAUDE.md`](CLAUDE.md).
 
-To use [OpenSpec](https://github.com/Fission-AI/OpenSpec/) :
-
-1. Install `@fission-ai/openspec@latest` globally with `npm` :
-
-   ```bash
-   npm install -g @fission-ai/openspec@latest
-   ```
-2. Install the OpenSpec skills in `.claude` directory :
-
-   ```bash
-   openspec init
-   ```
-
-   <br>
-
-To update OpenSpec skills :
-
-1. Update the `@fission-ai/openspec` module :
-
-   ```bash
-   npm install -g @fission-ai/openspec@latest
-   ```
-2. And then refresh the generated skills :
-
-   ```bash
-   openspec update
-   ```
-
-   <br>
-
-> For more information about how to install OpenSpec refer to the [Quick Start](https://github.com/Fission-AI/openspec#quick-start) of the official documentation.
-
-<br>
-
-## Testing
+### Testing
 
 1. Create a virtual environment (venv) if it's not created yet.
 2. Activate the venv: `source <path of the venv>/bin/activate`.
@@ -173,6 +139,7 @@ To update OpenSpec skills :
 - [Building the circuit for SC RPI](doc/circuit.md)
 - [MQTT Explorer](https://mqtt-explorer.com/)
 - [MQTT protocol official site](https://mqtt.org/)
+- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)
 - [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)
 - [SC RPI commands](doc/commands.md)
 - [uv package manager (official site)](https://docs.astral.sh/uv/#highlights)
