@@ -2,10 +2,10 @@
 
 ## Development dependencies
 
-To install development dependencies run `uv` with the `--only-group` argument :
+To install the project and its development dependencies (`dev` group) run :
 
 ```bash
-uv sync --only-group dev 
+uv sync
 ```
 
 The [rpi-ws281x](http://github.com/richardghirst/rpi_ws281x) which is the library used to control the strip, only works on the Raspberry which means its necessary to mock its method sin order to be run on any other system like macOS. So for this reason this project it's provided with a [mocked implementation](../lib/rpi-ws281x/) of this library, this is an example of some mocked libraries used in SC RPi. **Mocked libraries are located in the [`/lib`](/lib) folder.**
@@ -58,6 +58,18 @@ ruff check .
 ```bash
 ruff check file.py --fix
 ```
+
+**To format code**
+
+```bash
+ruff format .
+```
+
+## Pre-commit hook
+
+A [pre-commit](https://pre-commit.com/) hook, configured in [`.pre-commit-config.yaml`](../.pre-commit-config.yaml), runs `ruff check --fix` and then `ruff format` on the staged files. If a file does not meet the Ruff rules, or the hooks modify it, the commit is aborted: review the changes, stage them again (`git add`) and commit again.
+
+The `rev` of the hook in `.pre-commit-config.yaml` must match the `ruff` version pinned in [`pyproject.toml`](../pyproject.toml).
 
 ## Code conventions
 
