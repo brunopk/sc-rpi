@@ -149,3 +149,25 @@ sudo journalctl -u mosquitto -f
 Check that `/etc/mosquitto` exists (`sudo mkdir -p /etc/mosquitto`) and run the command with `sudo`.
 
 For more information refer to the [Mosquitto documentation](https://mosquitto.org/documentation/).
+
+## MQTT Explorer
+
+[MQTT Explorer](https://mqtt-explorer.com/) ([GitHub repository](https://github.com/thomasnordquist/MQTT-Explorer)) is a graphical MQTT client to browse topics and publish messages. It is recommended for development and troubleshooting, for example to send [commands](commands.md) to SC RPi and see the results.
+
+### Installation
+
+- **Desktop application** (Windows, macOS, Linux): download the installer from the [official site](https://mqtt-explorer.com/).
+- **Docker** (browser version, amd64, arm64 and arm/v7):
+
+  ```bash
+  docker run -d \
+    -p 3000:3000 \
+    -e MQTT_EXPLORER_USERNAME=admin \
+    -e MQTT_EXPLORER_PASSWORD=your_secure_password \
+    -v mqtt-explorer-data:/app/data \
+    ghcr.io/thomasnordquist/mqtt-explorer:latest
+  ```
+
+  To start Docker and this container automatically after a reboot, refer to [`docker.md`](docker.md).
+
+

@@ -1,6 +1,6 @@
 # SC RPi
 
-**Control WS2812B LED strips connected to a Raspberry Pi with the Home Assistant web interface or the mobile application via [MQTT](/doc/homeassistant.md#sc-rpi-integration-with-home-assistant).** It also provides a simple **MQTT-based API** that receives JSON-formatted [commands](doc/commands.md) from any MQTT client such as [MQTT Explorer](https://mqtt-explorer.com/).
+SC RPi lets you control WS2812B LED strips on a Raspberry Pi from Home Assistant (web or mobile) via [MQTT](/doc/homeassistant.md#sc-rpi-integration-with-home-assistant), and also exposes a JSON [command API](doc/commands.md) that any MQTT client, such as [MQTT Explorer](https://mqtt-explorer.com/), can use.
 
 <br>
 
@@ -28,7 +28,7 @@
     <br>
 
 Optionally :
-- Install [MQTT Explorer](/doc/homeassistant.md#mqtt-explorer) to debug MQTT messages.
+- Install [MQTT Explorer](/doc/mqtt.md#mqtt-explorer) to debug MQTT messages.
 - Install [Glances](/doc/homeassistant.md#glances) app and the corresponding integration for Home Assistant to remotely connect to the Raspberry Pi to monitor resources such as CPU and memory usage.
 
     <br>
@@ -99,7 +99,7 @@ cp config/default.example.yaml config/default.yaml
 Optionally:
 
 - Install the whole Grafana stack locally with Docker (refer to [Using Loki, Alloy and Grafana locally](https://grafana.com/docs/loki/latest/get-started/quick-start/tutorial/)).
-- Install [MQTT Explorer](/doc/homeassistant.md#mqtt-explorer) app for Home Assistant to debug MQTT messages.
+- Install [MQTT Explorer](/doc/mqtt.md#mqtt-explorer) app for Home Assistant to debug MQTT messages.
 
 <br>
 
@@ -127,6 +127,7 @@ For a comprehensive development guide including architecture, commands, testing,
 - [`doc/commands.md`](/doc/commands.md): describes SC RPi commands
 - [`doc/configurations.md`](/doc/configurations.md): describes SC RPi configuration files and properties
 - [`doc/development.md`](/doc/development.md): useful documentation for SC RPi development
+- [`doc/docker.md`](/doc/docker.md): Docker documentation related to SC RPi
 - [`doc/homeassistant.md`](/doc/homeassistant.md): recommended add-ons, configurations and more for Home Assistant
 - [`doc/linux.md`](/doc/linux.md): Linux documentation related to SC RPi
 - [`doc/mqtt.md`](/doc/mqtt.md): MQTT broker (Mosquitto) installation and configuration
@@ -137,7 +138,8 @@ For a comprehensive development guide including architecture, commands, testing,
 ## Links
 
 - [Building the circuit for SC RPI](doc/circuit.md)
-- [MQTT Explorer](https://mqtt-explorer.com/)
+- [MQTT Explorer (installation)](/doc/mqtt.md#mqtt-explorer)
+- [MQTT Explorer (GitHub repository)](https://github.com/thomasnordquist/MQTT-Explorer)
 - [MQTT protocol official site](https://mqtt.org/)
 - [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)
 - [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/)

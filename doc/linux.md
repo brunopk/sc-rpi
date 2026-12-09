@@ -40,6 +40,10 @@ To initiate SC RPi as a [linux service](https://www.liquidweb.com/kb/what-is-sys
 
 Refer to the [Useful commands](#useful-commands) section for useful commands to work with Linux services.
 
+# MQTT Explorer
+
+To check the MQTT messages exchanged with the service, install MQTT Explorer. Refer to the [MQTT Explorer](mqtt.md#mqtt-explorer) section in [`mqtt.md`](mqtt.md) for the installation steps.
+
 # Network configuration
 
 There're many ways to configure network in Linux :
@@ -372,6 +376,7 @@ journalctl -u sc-rpi.service
 - [Grafana Alloy](https://grafana.com/docs/alloy/latest/)
 - [Grafana Loki](https://grafana.com/docs/loki/latest/)
 - [How To Use journalctl to View and Manipulate systemd Logs on Linux](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs)
+- [MQTT Explorer - Installation](mqtt.md#mqtt-explorer)
 - [Query wpa_supplicant with which AP is it associated](https://unix.stackexchange.com/questions/454472/querry-wpa-supplicant-with-which-ap-is-it-associated).
 - [Setup Loki as a service in Linux](https://medium.com/@abdullah037b/setup-loki-as-a-service-in-linux-cdf114d8e1f5))
 - [Systemd journal access with python API](https://stackoverflow.com/questions/58753748/systemd-journal-access-with-python-api).
