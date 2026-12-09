@@ -40,9 +40,7 @@ And then refresh the generated skills :
 openspec update
 ```
 
-**To know which OpenSpec command to use (e.g. `/opsx:continue`) at each step :**
-
-See the [Workflow at a Glance](https://github.com/Fission-AI/OpenSpec/blob/main/docs/workflows.md#workflow-at-a-glance) section of OpenSpec's `workflows.md`. It shows which command to run in Claude Code at each stage of a change.
+To know which OpenSpec command to run in Claude Code (e.g. `/opsx:continue`) at each stage of a change, see the [Workflow at a Glance](https://github.com/Fission-AI/OpenSpec/blob/main/docs/workflows.md#workflow-at-a-glance) section of OpenSpec's `workflows.md`.
 
 
 ## Ruff
