@@ -24,11 +24,6 @@ from sc_rpi.utils.topics import (
     matches_sc_rpi_command_topic,
 )
 
-# TODO: check why the applications seems to hang up after catching an exception when receiving a command (try sending two commands one after the other)
-# TODO: state (on/off) should be published when starting the application (test that state is correctly synchronized)
-# TODO: test forcing an error , verify this error is not raised: mashumaro.exceptions.UnresolvedTypeReferenceError: Class Error has unresolved type reference ErrorCode in some of its fields
-# TODO: detect where the command comes from (HA or user) and send result only for the corresponding topics (add this into a Gist)
-
 if TYPE_CHECKING:
     from paho.mqtt.client import Client, MQTTMessage
 
@@ -62,6 +57,7 @@ def _parse_ha_cmd(cmd: str) -> HACommand:
             "Invalid JSON",
         ) from ex
 
+
 def _parse_sc_rpi_cmd(
     cmd: str,
     config: Config,
@@ -92,6 +88,7 @@ def _parse_sc_rpi_cmd(
             ErrorCode.BAD_REQUEST,
             "Invalid JSON",
         ) from ex
+
 
 class Worker(Thread):
     """Collects messages and process them.
@@ -134,7 +131,7 @@ class Worker(Thread):
                 [],
                 self._hw_controller.list_sections(),
                 self._config.strip.default_section_brightness,
-            )
+            ),
         )
 
         while True:
@@ -167,7 +164,8 @@ class Worker(Thread):
                     )
                 else:
                     logger.warning(
-                        "Message received on unexpected topic %s", msg.topic
+                        "Message received on unexpected topic %s",
+                        msg.topic,
                     )
                     continue
 
@@ -184,7 +182,7 @@ class Worker(Thread):
                     else:
                         self._publish_messages(command_result)
 
-            except Exception as ex:
+            except Exception as ex:  # noqa: BLE001
                 self._handle_exception(sc_rpi_command, ex)
 
             self._message_queue.task_done()
@@ -217,7 +215,7 @@ class Worker(Thread):
         try:
             sc_rpi_result = map_exception(ex, sc_rpi_command)
             self._client.publish(SC_RPI_RESULT_TOPIC, sc_rpi_result.to_json())
-        except Exception:
+        except Exception:  # noqa: BLE001
             logger.warning("Error sending result")
 
     def _publish_messages(self, messages: CommandResult) -> None:

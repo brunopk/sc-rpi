@@ -63,6 +63,8 @@ ruff check file.py --fix
 ruff format .
 ```
 
+The order matters: run `ruff check --fix` before `ruff format`, as the [pre-commit hook](#pre-commit-hook) does. The rule `COM812` (trailing commas) makes `ruff check --fix` add trailing commas, and then `ruff format` explodes the brackets that have them, one item per line.
+
 ## Pre-commit hook
 
 A [pre-commit](https://pre-commit.com/) hook, configured in [`.pre-commit-config.yaml`](../.pre-commit-config.yaml), runs `ruff check --fix` and then `ruff format` on the staged files. If a file does not meet the Ruff rules, or the hooks modify it, the commit is aborted: review the changes, stage them again (`git add`) and commit again.
