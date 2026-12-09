@@ -1,0 +1,10 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Keep in sync with the `ruff` version pinned in pyproject.toml
+    rev: v0.11.13
+    hooks:
+      # Order matters: `ruff-check --fix` adds the trailing commas (COM812)
+      # and then `ruff-format` explodes the brackets that have them.
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
