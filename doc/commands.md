@@ -38,12 +38,13 @@ Example of a failed command result :
 }
 ```
 
+Where :
+
 - colors are represented as an array of three values (RGB).
-- `payload` and `error` are JSON objects.
 - `status` is an integer that adheres to the same semantics as in HTTP.
 - `code` is the error code (string).
-- Successful SC RPi results will have a `payload` field.
-- Failed command messages will have an `error` field (instead of `payload`).
+- Successful SC RPi results will have a `payload` field with is a nested JSON.
+- Failed command messages will have an `error` field (instead of `payload`) with a nested JSON.
 
 ## `edit_section`
 
