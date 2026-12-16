@@ -23,7 +23,7 @@ All commands, will return a result through the **result topic**:
 }
 ```
 
-Also messages from Home Assitant will have a result on the result topic. 
+Also [messages](/doc/homeassistant.md) from Home Assitant will have a result on the result topic. 
 
 Example of a failed command result :
 
