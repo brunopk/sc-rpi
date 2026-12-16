@@ -2,8 +2,8 @@
 
 The topics that define the MQTT API to interact with SC RPi are the following :
 
-- **SC RPi command topic: `scrpi/command`**
-- **SC RPi result topic: `scrpi/result`**
+- **Command topic: `scrpi/command`**
+- **Result topic: `scrpi/result`**
 
 Note that there's one **command topic** for all sections in the strip (see [`/src/sc_rpi/utils/topics.py`](/src/sc_rpi/utils/topics.py)). The result topic is for both, successful and failed command results. All messages, on the command or result topic, are **JSON-formatted** messages. For example commands have this format:
 
