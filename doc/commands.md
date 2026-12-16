@@ -14,7 +14,7 @@ Note that there's one **command topic** for all sections in the strip (see [`/sr
 }
 ```
 
-All commands, will return a result through the **result topic** like this:
+All commands, will return a result through the **result topic**:
 
 ```json
 {
