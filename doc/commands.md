@@ -169,13 +169,14 @@ Returns:
 
 ### `get_config`
 
-Returns the saved configuration `config/<name>.yaml`, with the same structure as the file, without applying it: the strip and the running sections are not changed and no file is modified. Secret values (e.g. MQTT password) are replaced by `********`.
+Returns the [saved configuration](glossary.md#saved-configuration) `config/<name>.yaml`, with the same structure as the file, without applying it. 
 
-To see the running state of the strip, use [`status`](#status).
+- Secret values (e.g. MQTT password) are replaced by `********`.
+- To see the running state of the strip, use [`status`](#status).
 
 Arguments:
 
-- `name` (required): name of a saved configuration (letters, digits, `-` and `_`, 1 to 64 characters).
+- `name` (required): name of a [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters).
 
 #### Example
 
@@ -232,14 +233,6 @@ Returns (shortened to one section):
 }
 ```
 
-Errors:
-
-| `status` | `code`                | When                                                       |
-|----------|-----------------------|------------------------------------------------------------|
-| 400      | `MISSING_CONFIG_NAME` | `name` is missing                                          |
-| 400      | `INVALID_CONFIG_NAME` | `name` has characters other than letters, digits, `-`, `_` |
-| 404      | `CONFIG_NOT_FOUND`    | no saved configuration has that name                       |
-| 500      | `INVALID_CONFIG`      | the file cannot be parsed                                  |
 
 ### `help`
 
@@ -270,21 +263,27 @@ Returns:
 
 ### `reset`
 
-Reload the **active configuration** (the one last loaded by `use_config` or a `reset` with a `name`; `default`, that is `config/default.yaml`, until one is loaded), or apply the saved configuration `name` when given. It works like [`use_config`](#use_config) (same validation, errors and Home Assistant updates), so edits and sections turned off are discarded. A `reset` with a `name` makes that name the active configuration.
+Reset the strip sections using the configuration named in `active_configuration` (see the [`status`](#status) command), or the [saved configuration](glossary.md#saved-configuration) given in the `name` argument. 
+
+- Validation, errors and Home Assistant state updates are the same as in [`use_config`](#use_config).
+
+**Arguments**:
+
+- `name` (optional): name of a [saved configuration](glossary.md#saved-configuration). Defaults to the [active configuration](glossary.md#active-configuration). When given, this configuration will become the active configuration.
+
+**Result**
 
 The result has the same `payload` as [`status`](#status) right after the command.
 
-Arguments:
-
-- `name` (optional): name of a saved configuration. Defaults to the active configuration.
-
-#### Example
+#### Example 1
 
 ```json
 {
   "command_name": "reset"
 }
 ```
+
+#### Example 2
 
 Returns (for a default configuration with one section):
 
@@ -308,25 +307,20 @@ Returns (for a default configuration with one section):
 }
 ```
 
-Errors: see [`use_config`](#use_config) (`MISSING_CONFIG_NAME` does not apply). Without `name`, `CONFIG_NOT_FOUND` and `INVALID_CONFIG` refer to the active configuration's file (for example if it was deleted or edited by hand); the strip, the sections and the active configuration are left unchanged.
-
 ### `save_config`
 
-Save the running configuration (sections with their range, color and on/off state, plus the description) as `config/<name>.yaml`, so it can be loaded later with [`use_config`](#use_config) or [`reset`](#reset). The `.yaml` extension is added by SC RPi and is not part of `name`.
+Save the [running configuration](glossary.md#running-configuration) (sections with their range, color and on/off state, plus the description) as `config/<name>.yaml`, so it can be loaded later with [`use_config`](#use_config) or [`reset`](#reset).
 
-- An existing saved configuration is only replaced when `overwrite` is `true`; otherwise saving with a name that is already taken fails with `CONFIG_ALREADY_EXISTS` and the file is left unchanged. The replacement is atomic: the file holds either the old or the new complete content.
-- When `name` is omitted, the **active configuration's** name is used, as if it had been given. Saving your edits back to the active configuration therefore needs `overwrite` `true`, and it is rejected with `RESERVED_CONFIG_NAME` while `default` is active (for example right after startup).
-- `default` is reserved (compared case-insensitively, so `Default` and `DEFAULT` are rejected too, even with `overwrite`) and the initial configuration `config/default.yaml` is never modified.
-- The active configuration is not changed by `save_config`.
+- The [active configuration](glossary.md#active-configuration) is not changed.
 - Sections are saved with the ids and names they have, ordered by `start`.
-- The saved file keeps the real MQTT password (it must be a valid configuration); the result shows it masked.
+- The saved file keeps the MQTT password (it must be a valid configuration); the result shows it masked.
 - The strip is not re-rendered, no section changes and no Home Assistant message is published.
 
 Arguments:
 
-- `name` (optional): name for the saved configuration (letters, digits, `-` and `_`, 1 to 64 characters). Defaults to the active configuration's name.
-- `description` (optional): a text description of the configuration (default: empty string).
-- `overwrite` (optional): `true` to replace an existing saved configuration (default: `false`).
+- `name` (optional): name for the [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters). When the `name` argument is omitted, the [active configuration](glossary.md#active-configuration)'s name is used. The `.yaml` extension is added automatically so it's not necessary to be included in the `name` value.
+- `description` (optional, default: empty string): a text description of the configuration.
+- `overwrite` (optional, default `false`): an existing [saved configuration](glossary.md#saved-configuration) is only replaced when `overwrite` is `true`; otherwise saving with a name that is already taken may fail with `CONFIG_ALREADY_EXISTS`.
 
 #### Example
 
@@ -337,7 +331,7 @@ Arguments:
 }
 ```
 
-Returns (shortened to one section). The `payload` is the saved configuration, exactly the same as the [`get_config`](#get_config) payload for that name:
+The `payload` is the [saved configuration](glossary.md#saved-configuration) (same structure as returned by [`get_config`](#get_config)):
 
 ```json
 {
@@ -383,17 +377,14 @@ Returns (shortened to one section). The `payload` is the saved configuration, ex
 }
 ```
 
-Errors (nothing is changed and no file is written):
-
-| `status` | `code`                  | When                                                                                              |
-|----------|-------------------------|---------------------------------------------------------------------------------------------------|
-| 400      | `INVALID_CONFIG_NAME`   | `name` has characters other than letters, digits, `-`, `_`                                        |
-| 400      | `RESERVED_CONFIG_NAME`  | the name used (given, or the active one) is `default` (in any letter case), also with `overwrite` |
-| 409      | `CONFIG_ALREADY_EXISTS` | a saved configuration with that name already exists and `overwrite` is not `true`                 |
 
 ### `status`
 
-Return information of the current status of SC RPI: the running sections, the name of the **active configuration** (the one [`reset`](#reset) without a `name` reloads; `default` after startup) and the running description. The active configuration is kept in memory only, so after a restart it is `default` again.
+Return information of the current status of SC RPI: 
+
+- The running sections
+- The name of the [active configuration](glossary.md#active-configuration)
+- Description.
 
 #### Example
   
@@ -547,15 +538,16 @@ Returns:
 
 ### `use_config`
 
-Apply the saved configuration `config/<name>.yaml` immediately. Sections (ranges, colors, on/off state) and the description are replaced and the strip is re-rendered. Hardware (strip) and MQTT settings of the loaded file are **not** applied, and no file in `config/` is modified.
+Apply the [saved configuration](glossary.md#saved-configuration) indicated in the `name` argument (`config/<name>.yaml`). 
 
-The previous Home Assistant entities are marked unavailable (`offline`, not deleted) and entities for the loaded sections are published and marked available.
-
-On success `name` becomes the **active configuration** (the one [`reset`](#reset) without a `name` reloads); on failure it is unchanged. It is kept in memory only, so after a restart it is `default` again.
+- Sections (ranges, colors, on/off state) and the description are replaced and the strip is re-rendered. 
+- Hardware (strip) and MQTT settings of the loaded file are **not** applied. 
+- The previous Home Assistant entities are marked unavailable (`offline`, not deleted) and entities for the loaded sections are published and marked available.
+- On success the `name` argument becomes the [active configuration](glossary.md#active-configuration); on failure it is unchanged.
 
 Arguments:
 
-- `name` (required): name of a saved configuration (letters, digits, `-` and `_`, 1 to 64 characters).
+- `name` (required): name of a [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters).
 
 #### Example
 
@@ -588,14 +580,6 @@ Returns:
 }
 ```
 
-Errors (the strip is left unchanged):
-
-| `status` | `code`                | When                                                                  |
-|----------|-----------------------|-----------------------------------------------------------------------|
-| 400      | `MISSING_CONFIG_NAME` | `name` is missing                                                     |
-| 400      | `INVALID_CONFIG_NAME` | `name` has characters other than letters, digits, `-`, `_`            |
-| 404      | `CONFIG_NOT_FOUND`    | no saved configuration has that name                                  |
-| 500      | `INVALID_CONFIG`      | the file cannot be parsed, or a section overlaps or exceeds the strip |
 
 ### `version`
 
@@ -619,6 +603,25 @@ Returns :
   }
 }
 ```
+
+## Errors
+
+A failed command is answered on the result topic with an `error` field (see the [introduction](#introduction)). These are the errors of all commands. When a command fails, the strip, the sections and the [active configuration](glossary.md#active-configuration) are left unchanged and no file is written.
+
+| `status` | `code`                  | Description                                                                                                                                                                                      |
+|----------|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 400      | `BAD_REQUEST`           | The message is not valid JSON or has invalid arguments (for example `edit_section` without `start`, `end` or `color`, or a range with `end < start`, `start < 0` or `end` beyond the strip)      |
+| 400      | `INVALID_COLOR`         | A color value is not valid (`edit_section`, `turn_section_on`)                                                                                                                                   |
+| 400      | `INVALID_COMMAND`       | A Home Assistant command cannot be mapped to an SC RPi command                                                                                                                                   |
+| 400      | `INVALID_CONFIG_NAME`   | The `name` argument has characters other than letters, digits, `-`, `_` (`get_config`, `save_config`, `use_config`, `reset`)                                                                     |
+| 400      | `MISSING_CONFIG_NAME`   | The `name` argument is missing (`get_config`, `use_config`)                                                                                                                                      |
+| 400      | `RESERVED_CONFIG_NAME`  | The name used by `save_config` (given, or the active one) is `default` (in any letter case), also with `overwrite`                                                                               |
+| 404      | `CONFIG_NOT_FOUND`      | No [saved configuration](glossary.md#saved-configuration) has that name. In `reset` without the `name` argument, the [active configuration](glossary.md#active-configuration)'s file was deleted |
+| 404      | `SECTION_NOT_FOUND`     | No section has that `section_id`                                                                                                                                                                 |
+| 409      | `CONFIG_ALREADY_EXISTS` | A [saved configuration](glossary.md#saved-configuration) with that name already exists and `overwrite` is not `true` (`save_config`)                                                             |
+| 409      | `SECTION_OVERLAPPING`   | The new range overlaps another section (sharing a single LED is an overlap)                                                                                                                      |
+| 500      | `INTERNAL_SERVER_ERROR` | Any unexpected error                                                                                                                                                                             |
+| 500      | `INVALID_CONFIG`        | The configuration file cannot be parsed, or a section overlaps or exceeds the strip (`get_config`, `use_config`, `reset`)                                                                        |
 
 ## Links
 

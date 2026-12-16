@@ -128,6 +128,7 @@ For a comprehensive development guide including architecture, commands, testing,
 - [`doc/configurations.md`](/doc/configurations.md): describes SC RPi configuration files and properties
 - [`doc/development.md`](/doc/development.md): useful documentation for SC RPi development
 - [`doc/docker.md`](/doc/docker.md): Docker documentation related to SC RPi
+- [`doc/glossary.md`](/doc/glossary.md): project terminology (configuration kinds)
 - [`doc/homeassistant.md`](/doc/homeassistant.md): recommended add-ons, configurations and more for Home Assistant
 - [`doc/linux.md`](/doc/linux.md): Linux documentation related to SC RPi
 - [`doc/mqtt.md`](/doc/mqtt.md): MQTT broker (Mosquitto) installation and configuration

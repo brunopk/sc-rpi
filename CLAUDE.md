@@ -155,14 +155,10 @@ Shared test bases live at the root of `test/` and are not collected as tests:
 
 ### Documentation
 
-- Terminology for configurations (code, docs and specs): the **initial configuration**
-  is `config/default.yaml`, the `Config` loaded at startup; the **running
-  configuration** is the live state (`HardwareController.get_current_config()`), which
-  changes with commands; a **saved configuration** is `config/<name>.yaml`; the
-  **active configuration** is the name of the configuration last loaded by `use_config`
-  or a named `reset` (`default` at startup, in memory only), which `reset` without a
-  name reloads and `save_config` without a name saves to. Do not call the initial
-  configuration "boot config".
+- Use the terminology defined in [doc/glossary.md](doc/glossary.md) in code, docs and
+  specs.
+- Every new file under `doc/` must be linked from the [Documentation](README.md#documentation) section of `README.md` (a bullet, in alphabetical order,
+  in the format ``- [`doc/<name>.md`](doc/<name>.md): <short description>``).
 - In any markdown file (docs, specs, OpenSpec `tasks.md`, `design.md`), do not refer to
   another part of the project in plain text ("decision 4", "see Risks"):
   link to the exact part with a relative path and heading anchor, for example
@@ -172,8 +168,4 @@ Shared test bases live at the root of `test/` and are not collected as tests:
 
 ## Documentation map
 
-- `doc/commands.md` — wire format for every MQTT command and its result/error shape.
-- `doc/homeassistant.md` — Home Assistant/Mosquitto/Grafana integration and setup.
-- `doc/linux.md` — Raspberry Pi OS setup, Alloy/Loki, systemd service, networking.
-- `doc/development.md` — local dev environment, Ruff, VS Code config.
-- `doc/circuit.md` — physical wiring for the LED strip.
+The list of docs lives only in the [Documentation](README.md#documentation) section of `README.md`; see it for every file under `doc/`.
