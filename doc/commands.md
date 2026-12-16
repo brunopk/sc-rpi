@@ -1,18 +1,11 @@
 # Commands
 
-[MQTT](https://mqtt.org/) (Message Queuing Telemetry Transport) is an application-level protocol, just like HTTP and others, defined around a publish/subscribe architecture. SC RPi uses MQTT to provide its API and to integrate with Home Assistant. It relies on the [paho-mqtt](https://pypi.org/project/paho-mqtt/) library for working with this protocol in Python.
-
-Commands are received from Home Assistant or directly from an MQTT client library such as [Paho](https://pypi.org/project/paho-mqtt/) or using an MQTT client such as [MQTT Explorer](https://mqtt-explorer.com/). SC RPi is integrated with Home Assistant by listening to specific MQTT topics that are defined with the **[MQTT discovery mechanism](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery)**. Some of the most important topics to interact with Home Assistant are these:
-
-- **Home Assistant command topic**
-- **State topic**
-
-Home Assistant requires to define one command topic for each entity. **Additionally, there some specific topics to interact with SC RPi directly:**
+The topics to interact with SC RPi are the following :
 
 - **SC RPi command topic: `scrpi/command`**
 - **SC RPi result topic: `scrpi/result`**
 
-Note that there's **one** command topic for all sections in the strip (see [`/src/sc_rpi/utils/topics.py`](/src/sc_rpi/utils/topics.py)). The result topic is for both, successful and failed SC RPi command execution results. Commands sent through the SC RPi command topic have the same format:
+Note that there's one **command topic** for all sections in the strip (see [`/src/sc_rpi/utils/topics.py`](/src/sc_rpi/utils/topics.py)). The result topic is for both, successful and failed command results. All messages, on the command or result topic, are **JSON-formatted** messages. For example commands have this format:
 
 ```json
 {
@@ -21,7 +14,7 @@ Note that there's **one** command topic for all sections in the strip (see [`/sr
 }
 ```
 
-All commands, **from user or from Home Assistant**, will return a result through the **result topic** with this format :
+All commands, will return a result through the **result topic** like this:
 
 ```json
 {
@@ -30,7 +23,9 @@ All commands, **from user or from Home Assistant**, will return a result through
 }
 ```
 
-An example of a failed command result is this:
+Also messages from Home Assitant will have a result on the result topic. 
+
+Example of a failed command result :
 
 ```json
 {
@@ -43,17 +38,7 @@ An example of a failed command result is this:
 }
 ```
 
-**Notes for commands and results :**
-
-- All messages, to/from SC RPi and Home Assistant, are **JSON-formatted** messages.
-- Colors are represented as an array of three values (RGB).
-
-**Notes for commands :**
-
-- `args` is a JSON object.
-
-**Notes for results :**
-
+- colors are represented as an array of three values (RGB).
 - `payload` and `error` are JSON objects.
 - `status` is an integer that adheres to the same semantics as in HTTP.
 - `code` is the error code (string).
