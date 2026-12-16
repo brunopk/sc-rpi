@@ -1,6 +1,6 @@
 # Commands
 
-The topics to interact with SC RPi are the following :
+The topics that define the MQTT API to interact with SC RPi are the following :
 
 - **SC RPi command topic: `scrpi/command`**
 - **SC RPi result topic: `scrpi/result`**
