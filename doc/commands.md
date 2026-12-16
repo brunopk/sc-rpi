@@ -58,7 +58,7 @@ Required arguments:
 
 - `section_id` : id of the section to edit (string)
 
-#### Example 1
+**Example 1**
   
 ```json
 {
@@ -94,7 +94,7 @@ Returns:
 }
 ```
 
-#### Example 2
+**Example 2**
   
 ```json
 {
@@ -131,7 +131,7 @@ Returns:
 }
 ```
 
-#### Example 3
+**Example 3**
   
 ```json
 {
@@ -174,11 +174,11 @@ Returns the [saved configuration](glossary.md#saved-configuration) `config/<name
 - Secret values (e.g. MQTT password) are replaced by `********`.
 - To see the running state of the strip, use [`status`](#status).
 
-Arguments:
+**Arguments**
 
 - `name` (required): name of a [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters).
 
-#### Example
+**Example**
 
 ```json
 {
@@ -238,7 +238,7 @@ Returns (shortened to one section):
 
 Return available commands.
 
-#### Example
+**Example**
 
 ```json
 {
@@ -267,7 +267,7 @@ Reset the strip sections using the configuration named in `active_configuration`
 
 - Validation, errors and Home Assistant state updates are the same as in [`use_config`](#use_config).
 
-**Arguments**:
+**Arguments**
 
 - `name` (optional): name of a [saved configuration](glossary.md#saved-configuration). Defaults to the [active configuration](glossary.md#active-configuration). When given, this configuration will become the active configuration.
 
@@ -275,7 +275,7 @@ Reset the strip sections using the configuration named in `active_configuration`
 
 The result has the same `payload` as [`status`](#status) right after the command.
 
-#### Example 1
+**Example 1**
 
 ```json
 {
@@ -283,7 +283,7 @@ The result has the same `payload` as [`status`](#status) right after the command
 }
 ```
 
-#### Example 2
+**Example 2**
 
 Returns (for a default configuration with one section):
 
@@ -316,13 +316,13 @@ Save the [running configuration](glossary.md#running-configuration) (sections wi
 - The saved file keeps the MQTT password (it must be a valid configuration); the result shows it masked.
 - The strip is not re-rendered, no section changes and no Home Assistant message is published.
 
-Arguments:
+**Arguments**
 
 - `name` (optional): name for the [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters). When the `name` argument is omitted, the [active configuration](glossary.md#active-configuration)'s name is used. The `.yaml` extension is added automatically so it's not necessary to be included in the `name` value.
 - `description` (optional, default: empty string): a text description of the configuration.
 - `overwrite` (optional, default `false`): an existing [saved configuration](glossary.md#saved-configuration) is only replaced when `overwrite` is `true`; otherwise saving with a name that is already taken may fail with `CONFIG_ALREADY_EXISTS`.
 
-#### Example
+**Example**
 
 ```json
 {
@@ -386,7 +386,7 @@ Return information of the current status of SC RPI:
 - The name of the [active configuration](glossary.md#active-configuration)
 - Description.
 
-#### Example
+**Example**
   
 ```json
 {
@@ -418,7 +418,7 @@ Returns:
 
 Turn off specific sections or the whole strip
 
-#### Example 1
+**Example 1**
   
 ```json
 {
@@ -426,7 +426,7 @@ Turn off specific sections or the whole strip
 }
 ```
 
-#### Example 2
+**Example 2**
 
 ```json
 {
@@ -465,7 +465,7 @@ Returns:
 
 Turn on specific sections or the whole strip
 
-#### Example 1
+**Example 1**
 
 ```json
 {
@@ -500,7 +500,7 @@ Returns:
 }
 ```
 
-#### Example 2
+**Example 2**
 
 ```json
 {
@@ -545,11 +545,11 @@ Apply the [saved configuration](glossary.md#saved-configuration) indicated in th
 - The previous Home Assistant entities are marked unavailable (`offline`, not deleted) and entities for the loaded sections are published and marked available.
 - On success the `name` argument becomes the [active configuration](glossary.md#active-configuration); on failure it is unchanged.
 
-Arguments:
+**Arguments**
 
 - `name` (required): name of a [saved configuration](glossary.md#saved-configuration) (letters, digits, `-` and `_`, 1 to 64 characters).
 
-#### Example
+**Example**
 
 ```json
 {
@@ -583,7 +583,7 @@ Returns:
 
 ### `version`
 
-#### Example
+**Example**
   
 ```json
 {
