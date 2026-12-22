@@ -157,6 +157,8 @@ Shared test bases live at the root of `test/` and are not collected as tests:
 
 - Use the terminology defined in [doc/glossary.md](doc/glossary.md) in code, docs and
   specs.
+- In docs and OpenSpec artifacts, keep lines to 120 characters or fewer. Split a longer line into
+  sub-points when it lists several items or conditions; otherwise wrap it.
 - Every new file under `doc/` must be linked from the [Documentation](README.md#documentation) section of `README.md` (a bullet, in alphabetical order,
   in the format ``- [`doc/<name>.md`](doc/<name>.md): <short description>``).
 - In any markdown file (docs, specs, OpenSpec `tasks.md`, `design.md`), do not refer to
