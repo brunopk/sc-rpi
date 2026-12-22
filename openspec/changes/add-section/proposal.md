@@ -16,6 +16,7 @@ A command to add a section at runtime lets users grow the running configuration 
   - Availability.
   - State.
 - Return the SC RPi result with the running sections, built from `hw_controller`, as the other commands do.
+- Return the `name` of each section in every result that lists sections.
 - Render the strip as the last step.
 - The section is part of the running configuration only. It is saved only if the user runs `save_config` afterwards.
 
@@ -30,9 +31,11 @@ A command to add a section at runtime lets users grow the running configuration 
   - Result format.
 
 ### Modified Capabilities
-<!-- None: no existing requirement changes. `status`, `save-config` and `reset` already
-     describe the running sections generically, so they cover the new section. -->
+- `status`: the listed sections also include `name`.
 
 ## Impact
 
-- **API**: new MQTT command `add_section` and new error code `SECTION_ALREADY_EXISTS`. Existing commands are unchanged.
+- **API**:
+  - New MQTT command `add_section`.
+  - New error code `SECTION_ALREADY_EXISTS`.
+  - Results that list sections gain a `name` field.
