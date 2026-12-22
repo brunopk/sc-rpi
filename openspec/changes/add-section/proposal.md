@@ -8,21 +8,15 @@ A command to add a section at runtime lets users grow the running configuration 
 
 ## What Changes
 
-- Add an `add_section` command that creates a new section in the running configuration:
-  - Required arguments: `start` and `end`.
-  - Optional arguments: `color`, `name` and `is_on`.
-  - The command takes no id: SC RPi generates a unique id (a UUID, see `design.md`) and returns it in the result.
-- Validate the new section with the rules already used for sections:
-  - The range is inside the strip.
-  - `end >= start`.
-  - The color is valid.
-  - The section does not overlap existing sections (`SECTION_OVERLAPPING`).
+- Add an `add_section` command that creates a new section in the running configuration.
+  - The client can choose the section id; otherwise SC RPi generates one.
+- Validate the new section with the rules already used for sections, and reject an id already in use.
 - Publish these Home Assistant messages for the new section, so it appears as a light entity without a restart:
   - Discovery message.
   - Availability.
   - State.
 - Return the SC RPi result with the running sections, built from `hw_controller`, as the other commands do.
-- Render the strip as the last step, and document the command in `doc/commands.md`.
+- Render the strip as the last step.
 - The section is part of the running configuration only. It is saved only if the user runs `save_config` afterwards.
 
 ## Capabilities
@@ -41,7 +35,4 @@ A command to add a section at runtime lets users grow the running configuration 
 
 ## Impact
 
-- **Code**: a new command, and support in the section handling for adding a section with a **generated id**.
-- **API**: new MQTT command `add_section`. Existing commands are unchanged.
-- **Docs**: `doc/commands.md`, and the `help` command output if it lists commands.
-- **Tests**: tests for the new command.
+- **API**: new MQTT command `add_section` and new error code `SECTION_ALREADY_EXISTS`. Existing commands are unchanged.
