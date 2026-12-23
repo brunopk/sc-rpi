@@ -12,7 +12,8 @@ The system SHALL provide an `add_section` command.
 
 - `start` and `end` are required. They are led positions, both inclusive.
 - `color` (`r`, `g`, `b`) is optional. When omitted, it SHALL be white (`255, 255, 255`).
-- `name` (text) is required. It SHALL NOT be empty or only spaces.
+- `name` (text) is optional. When omitted, SC RPi SHALL generate it. A given `name` SHALL NOT be empty or only
+  spaces.
 - `section_id` (text) is optional. When omitted, SC RPi SHALL generate it.
 
 The command SHALL add one section with these values to the running configuration.
@@ -24,20 +25,23 @@ It SHALL NOT change any existing section.
   - `start` `10` and `end` `19`
   - `color` `{"r": 0, "g": 255, "b": 0}`
   - `name` `Shelf`
-- **THEN** the running configuration has a new section with that range, color and name, and it is on
+  - `section_id` `shelf`
+- **THEN** the running configuration has a new section with that id, range, color and name, and it is on
 
 #### Scenario: Color omitted
-- **WHEN** an `add_section` command is received with only `start`, `end` and `name`
+- **WHEN** an `add_section` command is received with only `start` and `end`
 - **THEN** the new section's state is on and its color is `255, 255, 255`
 
 ### Requirement: The new section has a unique id
 The new section SHALL use the given `section_id`.
-A given `section_id` SHALL be 1 to 64 letters (`A`-`Z`, `a`-`z`), digits, `_` or `-`, like a config name.
-Without one, the system SHALL generate one made of `ws2812b_strip_section_`
-followed by the first 6 characters of a UUID.
-The generated id SHALL be different from the id of every running section.
+A given `section_id` SHALL be 1 to 85 letters (`A`-`Z`, `a`-`z`), digits, `_` or `-`.
+Without one, the system SHALL generate `scrpi_<configuration name>_section_XXXXXX`, where:
 
-This format matches the section ids of the example configuration, and is shorter and easier to read than a full UUID.
+- `<configuration name>` is the name of the active configuration.
+- `XXXXXX` is the first 6 characters of a UUID.
+
+The generated id SHALL be different from the id of every running section.
+The limit of 85 characters fits a generated id with the longest config name (64 characters).
 
 #### Scenario: Id given
 - **WHEN** no section has the id `shelf` and an `add_section` command with `section_id` `shelf` succeeds
@@ -45,14 +49,32 @@ This format matches the section ids of the example configuration, and is shorter
 
 #### Scenario: Id generated
 - **WHEN** an `add_section` command without `section_id` succeeds
-- **THEN** the id of the new section has the format `ws2812b_strip_section_xxxxxx`
+- **WHEN** the active configuration is `night`
+- **THEN** the id of the new section has the format `scrpi_night_section_XXXXXX`
+
+### Requirement: The new section has a name
+The new section SHALL use the given `name`.
+Without one, the system SHALL generate `Section <suffix> from SC RPi <configuration name> configuration`, where:
+
+- `<suffix>` is `XXXXXX` for an id in the generated format, and the whole id otherwise.
+- `<configuration name>` is the name of the active configuration.
+
+#### Scenario: Name generated from a generated id
+- **WHEN** the active configuration is `night` and the new section gets the id `scrpi_night_section_a1b2c3`
+  without a given `name`
+- **THEN** its name is `Section a1b2c3 from SC RPi night configuration`
+
+#### Scenario: Name generated from a given id
+- **WHEN** the active configuration is `night` and an `add_section` command with `section_id` `shelf` and without
+  `name` succeeds
+- **THEN** the name of the new section is `Section shelf from SC RPi night configuration`
 
 ### Requirement: Invalid sections are rejected
 The system SHALL reject an invalid `add_section` command and publish an error result to the SC RPi result topic.
 
 | Condition                                                  | `status` | Code                     |
 |------------------------------------------------------------|----------|--------------------------|
-| `start`, `end` or `name` is missing                        | 400      | `BAD_REQUEST`            |
+| `start` or `end` is missing                                | 400      | `BAD_REQUEST`            |
 | `name` is empty or only spaces                             | 400      | `BAD_REQUEST`            |
 | `section_id` has an invalid character or length            | 400      | `BAD_REQUEST`            |
 | An argument has the wrong type                             | 400      | `BAD_REQUEST`            |
