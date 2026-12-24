@@ -107,24 +107,24 @@ replace Home Assistant entities.
 ## Risks / Trade-offs
 
 - [An unsaved section keeps its retained Home Assistant messages after a restart]
-  From [decision 5](#5-messages-and-results-reuse-the-existing-helpers).
+  From [decision 5](#5-messages-and-results-reuse-the-existing-helpers).\
   → Accepted. The entity looks available, but its commands fail with `SECTION_NOT_FOUND`.
   This will be fixed in the future.
 - [`render()` fails after the section was added]
-  From [decision 4](#4-state-changes-after-all-checks-and-the-strip-renders-last).
+  From [decision 4](#4-state-changes-after-all-checks-and-the-strip-renders-last).\
   → Accepted, as in `edit_section`. The section stays, and no messages are published.
 - [Saving under a new name changes generated section ids]
-  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).
+  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).\
   → Accepted. Home Assistant gets a new entity and the old one is marked unavailable. Automations and
   clients that use the old id must be updated. Document it in `doc/commands.md`.
 - [`save_config` can change an id chosen by the client]
-  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).
+  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).\
   → Accepted. It happens only if the client's id has the generated format, such as
   `scrpi_default_section_000001`: saving as `party` writes it as `scrpi_party_section_000001`.
 - [Saving replaces names chosen by the client]
-  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).
+  From [decision 7](#7-save_config-changes-ids-and-names-in-the-saved-file-only).\
   → Accepted. The running sections keep them until the saved file is loaded.
 - [A config file with duplicate section ids still loads]
-  From [decision 3](#3-the-duplicate-check-lives-in-hardwarecontrollernew_section).
+  From [decision 3](#3-the-duplicate-check-lives-in-hardwarecontrollernew_section).\
   → Accepted for this change. Commands that use the id cannot tell the two sections apart.
   This will be fixed in the future.

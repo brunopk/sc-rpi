@@ -37,7 +37,13 @@ rules:
     - Keep lines to 120 characters or fewer.
     - Split a longer line into sub-points when it lists several items or conditions; otherwise wrap it.
   specs: *style
-  design: *style
+  design:
+    - Write in impersonal prose; do not use "we" or "you".
+    - Keep lines to 120 characters or fewer.
+    - Split a longer line into sub-points when it lists several items or conditions; otherwise wrap it.
+    - >-
+      In a risk, start "→ Accepted" on its own rendered line: end the line before it with a backslash,
+      because Markdown joins a plain line break into the same line.
   tasks:
     - Write in impersonal prose; do not use "we" or "you".
     - Keep lines to 120 characters or fewer.
