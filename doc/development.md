@@ -43,6 +43,22 @@ openspec update
 To know which OpenSpec command to run in Claude Code (e.g. `/opsx:continue`) at each stage of a change, see the [Workflow at a Glance](https://github.com/Fission-AI/OpenSpec/blob/main/docs/workflows.md#workflow-at-a-glance) section of OpenSpec's `workflows.md`.
 
 
+## MCP servers
+
+[`.mcp.json`](../.mcp.json) configures the MCP servers used by Claude Code. It is shared, so it must not contain
+secrets: set them as environment variables in your shell profile (e.g. `~/.zshrc`). Then start `claude`, approve the
+servers and check them with `/mcp`.
+
+### GitHub
+
+Gives access to issues and projects. Create a
+[personal access token (classic)](https://github.com/settings/tokens) with the `repo` and `project` scopes
+(fine-grained tokens cannot access projects owned by a user account), set an expiration date, and export it:
+
+```bash
+export GITHUB_SCRPI_MCP_ACCESS_TOKEN="<your token>"
+```
+
 ## Ruff
 
 **To check linting rules in the current folder**
