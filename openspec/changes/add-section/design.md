@@ -6,7 +6,7 @@ See [the proposal](proposal.md#why) for motivation, and the specs for requiremen
 
 - [`add-section`](specs/add-section/spec.md#added-requirements).
 - [`status`](specs/status/spec.md#modified-requirements).
-- [`save-config`](specs/save-config/spec.md#modified-requirements).
+- [`save-config`](specs/save-config/spec.md#requirement-saved-section-ids-and-names).
 
 Current state that shapes the approach:
 

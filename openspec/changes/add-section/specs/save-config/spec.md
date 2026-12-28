@@ -1,11 +1,14 @@
 # Spec Delta
 
-## RENAMED Requirements
+## REMOVED Requirements
 
-- FROM: `### Requirement: Saved sections keep their ids and names`
-- TO: `### Requirement: Saved section ids and names`
+### Requirement: Saved sections keep their ids and names
+**Reason**: `save_config` now renames generated section ids and generates a new name for every section.
 
-## MODIFIED Requirements
+**Migration**: See the added requirement `Saved section ids and names`.
+Clients that use a renamed id must use the new one after loading the saved file.
+
+## ADDED Requirements
 
 ### Requirement: Saved section ids and names
 The `save_config` command SHALL save the sections of the running config, ordered by `start`.
