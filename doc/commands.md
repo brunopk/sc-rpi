@@ -233,7 +233,6 @@ Returns (shortened to one section):
 }
 ```
 
-
 ### `help`
 
 Return available commands.
@@ -376,7 +375,6 @@ The `payload` is the [saved configuration](glossary.md#saved-configuration) (sam
   }
 }
 ```
-
 
 ### `status`
 
@@ -579,7 +577,6 @@ Returns:
   }
 }
 ```
-
 
 ### `version`
 
